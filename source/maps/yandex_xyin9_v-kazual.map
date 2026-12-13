@@ -1,7 +1,7 @@
 {
 "classname" "worldspawn"
 "mapversion" "220"
-"wad" "halflife.wad;yx_xyin9.wad"
+"wad" "halflife.wad;yx_k_xyin9.wad"
 "message" "Adventure v123 - performance update, original challenges"
 "skyname" "yx_xyin9"
 "MaxRange" "16384"

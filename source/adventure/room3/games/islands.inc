@@ -186,10 +186,12 @@ stock bool:Islands_Update(Float:now)
 
 stock bool:Islands_IsSafeFootprint(Float:x, Float:y)
 {
+    // 8-unit tolerance instead of the full 16-unit hull half-width: a 2-tile hop
+    // needs 152 units of travel instead of 160, which a plain edge jump can cover.
     for (new sx = -1; sx <= 1; sx += 2) for (new sy = -1; sy <= 1; sy += 2)
     {
-        new col = floatround((x + float(sx) * 15.99 + 640.0) / 128.0, floatround_floor);
-        new row = floatround((y + float(sy) * 15.99 + 2496.0) / 128.0, floatround_floor);
+        new col = floatround((x + float(sx) * 8.0 + 640.0) / 128.0, floatround_floor);
+        new row = floatround((y + float(sy) * 8.0 + 2496.0) / 128.0, floatround_floor);
         if (col < 0 || col >= 10 || row < 0 || row >= 10) return false;
         new tile = row * 10 + col;
         if (tile != g_IslandCurrent && tile != g_IslandNext) return false;

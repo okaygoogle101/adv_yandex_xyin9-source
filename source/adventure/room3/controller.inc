@@ -38,7 +38,7 @@ stock bool:Room3_Init()
     g_Room3DoorMotion[1] = Door_Add(g_Room3Gate[1], 152.0, 152.0, false, true);
     if (!Spinner_Init() || !Color_Init() || !Ceiling_Init() || !Laser_Init() || !Blocks_Init() || !Islands_Init() || !Scanner_Init() || !Meteor_Init()) return false;
     g_Room3Ready = true;
-    log_amx("Room 3 ready: four random games without repeats, Chaos only last with 5 percent chance; legacy boss_* map entity names preserved.");
+    log_amx("Room 3 ready: four random games without repeats, Chaos only last with 15 percent chance; legacy boss_* map entity names preserved.");
     return true;
 }
 
@@ -283,4 +283,26 @@ stock Room3_OnFrame()
     Player_BeginSnapshot();
     Room3_FrameUpdate();
     g_PlayerSnapshotActive = false;
+}
+
+// CS 1.6 spray is the client usercmd impulse 201. Cancel it only when the aim line
+// reaches the closed entry gate, so every other surface keeps normal sprays.
+public client_cmdStart(id)
+{
+    if (!g_PluginReady || !g_Room3Ready || !is_user_alive(id)) return PLUGIN_CONTINUE;
+    if (get_usercmd(usercmd_impulse) != 201) return PLUGIN_CONTINUE;
+    new Float:start[3], Float:angles[3], Float:aimVec[3], Float:finish[3], Float:ofs[3];
+    pev(id, pev_origin, start);
+    pev(id, pev_view_ofs, ofs);
+    for (new i = 0; i < 3; i++) start[i] += ofs[i];
+    pev(id, pev_v_angle, angles);
+    engfunc(EngFunc_MakeVectors, angles);
+    global_get(glb_v_forward, aimVec);
+    for (new i = 0; i < 3; i++) finish[i] = start[i] + aimVec[i] * 128.0;
+    new tr = create_tr2();
+    engfunc(EngFunc_TraceLine, start, finish, IGNORE_MONSTERS, id, tr);
+    new hit = get_tr2(tr, TR_pHit);
+    free_tr2(tr);
+    if (hit == g_Room3Gate[0]) set_usercmd(usercmd_impulse, 0);
+    return PLUGIN_CONTINUE;
 }

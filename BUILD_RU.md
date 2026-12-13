@@ -1,30 +1,30 @@
 # Сборка
-Карта подготовлена для GoldSrc/CS 1.6. Плагин — AMX Mod X 1.9, зависимости amxmodx, fakemeta, hamsandwich.
+Карта подготовлена для GoldSrc/CS 1.6. Плагин — AMX Mod X 1.9, зависимости amxmodx, engine, fakemeta, hamsandwich.
 
 ## Карта
-Откройте `source/maps/adv_yandex_xyin9.map` в JACK. Подключите `source/maps/yx_xyin9.wad` и стандартный `valve/halflife.wad` из вашей игры. Настройте локальные пути к компиляторам; абсолютные пути автора не требуются.
+Откройте `source/maps/yandex_xyin9_v-kazual.map` в JACK. Подключите `source/maps/yx_k_xyin9.wad` и стандартный `valve/halflife.wad` из вашей игры. Настройте локальные пути к компиляторам; абсолютные пути автора не требуются.
 Использовались компиляторы семейства ZHLT/VHLT с поддержкой func_detail; обычный старый компилятор без неё не подходит. Команды используемой сборки:
 ```text
-hlcsg_x64 -threads 4 -wadautodetect adv_yandex_xyin9
-hlbsp_x64 -threads 4 adv_yandex_xyin9
-hlvis_x64 -threads 4 -full adv_yandex_xyin9
-hlrad_x64 -threads 4 -extra adv_yandex_xyin9
+hlcsg_x64 -threads 4 -wadautodetect yandex_xyin9_v-kazual
+hlbsp_x64 -threads 4 yandex_xyin9_v-kazual
+hlvis_x64 -threads 4 -full yandex_xyin9_v-kazual
+hlrad_x64 -threads 4 -extra yandex_xyin9_v-kazual
 ```
 Имена исполняемых файлов зависят от установленного набора. Проверяйте каждый этап на ошибки. Инструменты компиляции в комплект не включены.
 
 ## Плагин
 Запускайте AMXX 1.9 compiler с путями к стандартным include и папке source:
 ```text
-amxxpc source/yx_xyin9.sma -iPATH_TO_AMXX/include -isource -oyx_xyin9.amxx -d2
+amxxpc source/yx_k_xyin9.sma -iPATH_TO_AMXX/include -isource -oyx_k_xyin9.amxx -d2
 ```
 Сохраните взаимное расположение всех .inc. Поместите результат в `cstrike/addons/amxmodx/plugins/`.
 
 ## Связь с картой
 Не переименовывайте targetname, netname, модели и ресурсы без проверки исходников плагина. Часть испытаний использует координаты и границы зон. Перенос комнаты может потребовать правок плагина. После компиляции проверяйте число BSP-моделей и суммарный precache с плагином.
-Текущая карта: 302 BSP-модели. Публичная версия комплекта 1.0.0 отличается от внутреннего номера плагина 3.45.2.
+Текущая карта: 302 BSP-модели. Версия комплекта — kazual-1.0.0, внутренний номер плагина — 3.46.3.
 
 ## Проверка
 Проверяйте первый и последующие раунды: двери, перезапуск игр, телепорты, звуки, подписи финала. Статическая проверка и успешная компиляция не заменяют игровую проверку. Последние геометрические правки проверены офлайн, без запуска CS.
 
 ## Внешние ресурсы
-Модели, спрайты, звуки и небо возьмите из [готовой карты v1.0.1](https://github.com/okaygoogle101/adv_yandex_xyin9/releases/tag/v1.0.1), сохранив структуру cstrike. В этом репозитории остаются MAP, WAD и код плагина; отдельные фотографии не включены.
+Модели, спрайты, звуки и небо возьмите из [готовой карты kazual-1.0.0](https://github.com/okaygoogle101/adv_yandex_xyin9/releases/tag/kazual-1.0.0), сохранив структуру cstrike. В этом репозитории остаются MAP, WAD и код плагина; отдельные фотографии не включены.

@@ -47,8 +47,8 @@ const Float:CEILING_HOLD_SECONDS = 2.0;
 const Float:CEILING_UP_SECONDS = 2.0;
 const Float:CEILING_LEAVE_SECONDS = 2.0;
 
-// Game 4: full damage per unique beam contact.
-const Float:LASER_DAMAGE = 100.0;
+// Game 4: damage per unique beam contact. 35 = a full-HP player survives two beams.
+const Float:LASER_DAMAGE = 35.0;
 const Float:LASER_WARNING_SECONDS = 3.0;
 const Float:LASER_WALL_STAGGER_SECONDS = 1.0;
 const Float:LASER_PREVIEW_SECONDS = 1.0;
