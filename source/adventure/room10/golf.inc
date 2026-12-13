@@ -16,6 +16,8 @@ new const Float:R10_MAX[3] = {8.0,8.0,8.0};
 new const R10_MODEL[] = "models/yx_xyin9/yx_golf_ball.mdl";
 const Float:R10_DT=0.02;
 const Float:R10_SHOT_SPEED=650.0;
+// A ball resting in sand returns to the tee after this long.
+const Float:R10_SAND_RESET_SECONDS=1.0;
 
 stock Room10_Precache()
 {
@@ -283,7 +285,7 @@ stock Room10_CheckSand(Float:now)
     if(Room10_Dot(g_R10Velocity,g_R10Velocity)>0.0001 || Room10_Surface()!=1)
     {g_R10SandSince=0.0;return;}
     if(g_R10SandSince==0.0) g_R10SandSince=now;
-    else if(now-g_R10SandSince>=3.0) Room10_PlaceBall();
+    else if(now-g_R10SandSince>=R10_SAND_RESET_SECONDS) Room10_PlaceBall();
 }
 stock bool:Room10_InZone(zone,Float:alongLimit,Float:acrossLow,Float:acrossHigh)
 {

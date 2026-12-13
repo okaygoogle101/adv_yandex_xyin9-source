@@ -1,5 +1,5 @@
 // Room 3 / game 4: 14 independent full-width moving beams. No fairness filter.
-// Each beam deals 100 HP once per player per game.
+// Each beam deals LASER_DAMAGE once per player per game (35 HP in 3.46.1).
 #define LASER_COUNT 14
 #define LASER_TYPES 3
 new const Float:LASER_BOTTOM[LASER_TYPES] = {6.0, 26.0, 63.0};

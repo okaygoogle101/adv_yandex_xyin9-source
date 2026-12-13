@@ -5,6 +5,10 @@ new g_ColorRound, g_ColorSelected, g_ColorScreen[4], g_ColorFrame[4], g_ColorDan
 new g_ColorScreenModel[16][16];
 new Float:g_ColorNextBeepAt, Float:g_ColorDangerOrigin[16][3];
 new Float:g_ColorScreenOrigin[4][3], Float:g_ColorFrameOrigin[4][3];
+// Screens are full-bright entities while the floor is lit by lightmaps. This tint
+// equals the measured arena floor light (BSP lightmap ~30% of 255), so a screen
+// shows the same colour a player sees on the tile.
+new const Float:COLOR_SCREEN_TINT[3] = {77.0, 88.0, 108.0};
 
 stock bool:Color_Init()
 {
@@ -42,8 +46,7 @@ stock bool:Color_Init()
         set_pev(g_ColorScreen[i], pev_scale, 1.0);
         set_pev(g_ColorScreen[i], pev_rendermode, kRenderTransTexture);
         set_pev(g_ColorScreen[i], pev_renderamt, 255.0);
-        new Float:white[3] = {255.0, 255.0, 255.0};
-        set_pev(g_ColorScreen[i], pev_rendercolor, white);
+        set_pev(g_ColorScreen[i], pev_rendercolor, COLOR_SCREEN_TINT);
     }
     return true;
 }

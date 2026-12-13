@@ -1,8 +1,9 @@
-// Adventure 3.45.2 — modular source for AMX Mod X 1.9.
+// Adventure 3.46.3 — modular source for AMX Mod X 1.9.
 // Compile this entry point with the adjacent adventure/ directory intact.
-// v123 optimization of v122. Challenge rules and assets preserved.
+// Kazual balance: lasers 35 HP, spinner 144 deg/s, softer island landing, sand reset 1 s, no spray on room3 gate.
 // Door layout v94, any BSP filename. Install models/yx_xyin9/.
 #include <amxmodx>
+#include <engine>
 #include <fakemeta>
 #include <hamsandwich>
 
@@ -81,7 +82,7 @@ public plugin_precache()
 
 public plugin_init()
 {
-    register_plugin("Adventure Trust", "3.45.2", "Adventure project");
+    register_plugin("Adventure Trust", "3.46.3", "Adventure project");
     if (!g_AdventureMap)
     {
         if (Map_FindEntity("adventure_trust_v15"))
@@ -136,7 +137,7 @@ public plugin_cfg()
     g_PluginReady = true;
     Adventure_Reset();
     set_task(ADVENTURE_POLL_SECONDS, "Adventure_Poll", TASK_ADVENTURE_POLL, "", 0, "b");
-    log_amx("Adventure 3.45.2 ready; Chaos completion secret branch; existing games preserved.");
+    log_amx("Adventure 3.46.3 ready; Chaos completion secret branch; existing games preserved.");
 }
 
 public Adventure_Poll()

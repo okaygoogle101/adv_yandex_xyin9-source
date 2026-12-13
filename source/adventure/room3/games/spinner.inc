@@ -114,7 +114,8 @@ stock Float:Spinner_AdvanceAngle(Float:now)
     while (g_SpinnerLastStepAt < end)
     {
         new Float:t = floatmin(end, g_SpinnerSpeedChangeAt);
-        angle += (t - g_SpinnerLastStepAt) * (g_SpinnerSpeedIndex == 4 ? 216.0 : float(g_SpinnerSpeedIndex) * SPINNER_SPEED_STEP);
+        // 72 / 108 / 144 deg/s. The old 216 exception made the top tier unfair.
+        angle += (t - g_SpinnerLastStepAt) * float(g_SpinnerSpeedIndex) * SPINNER_SPEED_STEP;
         g_SpinnerLastStepAt = t;
         if (t >= g_SpinnerSpeedChangeAt)
         {
